@@ -1,0 +1,126 @@
+[Tue Apr 28 22:55:14 +04 2026] Starting qwen_fairy_sweep
+Using model: Qwen/Qwen2.5-7B-Instruct
+Working directory: /scratch/ap7897/dir_std
+Completed seed 1
+Completed seed 2
+Completed seed 3
+Completed seed 4
+Completed seed 5
+{
+  "no_tool": {
+    "n_seeds": 5,
+    "task_success_rate_mean": 0.504,
+    "task_success_rate_std": 0.0329,
+    "hallucination_rate_mean": 0.188,
+    "hallucination_rate_std": 0.0832,
+    "avg_tool_calls_per_task_mean": 0.0,
+    "avg_tool_calls_per_task_std": 0.0,
+    "tool_calls_per_correct_solution_mean": 0.0,
+    "tool_calls_per_correct_solution_std": 0.0,
+    "strategy_distribution_total": {
+      "random": 250
+    }
+  },
+  "qwen_no_tool": {
+    "n_seeds": 5,
+    "task_success_rate_mean": 0.008,
+    "task_success_rate_std": 0.011,
+    "hallucination_rate_mean": 0.988,
+    "hallucination_rate_std": 0.0179,
+    "avg_tool_calls_per_task_mean": 0.0,
+    "avg_tool_calls_per_task_std": 0.0,
+    "tool_calls_per_correct_solution_mean": 0.0,
+    "tool_calls_per_correct_solution_std": 0.0,
+    "strategy_distribution_total": {
+      "random": 250
+    }
+  },
+  "legal_only": {
+    "n_seeds": 5,
+    "task_success_rate_mean": 0.788,
+    "task_success_rate_std": 0.039,
+    "hallucination_rate_mean": 0.0,
+    "hallucination_rate_std": 0.0,
+    "avg_tool_calls_per_task_mean": 1.0,
+    "avg_tool_calls_per_task_std": 0.0,
+    "tool_calls_per_correct_solution_mean": 1.0,
+    "tool_calls_per_correct_solution_std": 0.0,
+    "strategy_distribution_total": {
+      "random": 250
+    }
+  },
+  "one_step_sim": {
+    "n_seeds": 5,
+    "task_success_rate_mean": 0.62,
+    "task_success_rate_std": 0.0894,
+    "hallucination_rate_mean": 0.0,
+    "hallucination_rate_std": 0.0,
+    "avg_tool_calls_per_task_mean": 13.388,
+    "avg_tool_calls_per_task_std": 0.5489,
+    "tool_calls_per_correct_solution_mean": 11.6874,
+    "tool_calls_per_correct_solution_std": 0.4127,
+    "strategy_distribution_total": {
+      "dfs_like": 249,
+      "mcts_like": 1
+    }
+  },
+  "n_step_sim": {
+    "n_seeds": 5,
+    "task_success_rate_mean": 0.692,
+    "task_success_rate_std": 0.0832,
+    "hallucination_rate_mean": 0.0,
+    "hallucination_rate_std": 0.0,
+    "avg_tool_calls_per_task_mean": 193.296,
+    "avg_tool_calls_per_task_std": 13.949,
+    "tool_calls_per_correct_solution_mean": 162.8462,
+    "tool_calls_per_correct_solution_std": 22.3159,
+    "strategy_distribution_total": {
+      "dfs_like": 250
+    }
+  },
+  "with_evaluator": {
+    "n_seeds": 5,
+    "task_success_rate_mean": 1.0,
+    "task_success_rate_std": 0.0,
+    "hallucination_rate_mean": 0.0,
+    "hallucination_rate_std": 0.0,
+    "avg_tool_calls_per_task_mean": 358.972,
+    "avg_tool_calls_per_task_std": 27.2396,
+    "tool_calls_per_correct_solution_mean": 358.972,
+    "tool_calls_per_correct_solution_std": 27.2396,
+    "strategy_distribution_total": {
+      "dfs_like": 250
+    }
+  },
+  "qwen_legal_only": {
+    "n_seeds": 5,
+    "task_success_rate_mean": 0.568,
+    "task_success_rate_std": 0.0701,
+    "hallucination_rate_mean": 0.0,
+    "hallucination_rate_std": 0.0,
+    "avg_tool_calls_per_task_mean": 1.0,
+    "avg_tool_calls_per_task_std": 0.0,
+    "tool_calls_per_correct_solution_mean": 1.0,
+    "tool_calls_per_correct_solution_std": 0.0,
+    "strategy_distribution_total": {
+      "random": 250
+    }
+  },
+  "qwen_react": {
+    "n_seeds": 5,
+    "task_success_rate_mean": 0.68,
+    "task_success_rate_std": 0.051,
+    "hallucination_rate_mean": 0.0,
+    "hallucination_rate_std": 0.0,
+    "avg_tool_calls_per_task_mean": 14.572,
+    "avg_tool_calls_per_task_std": 2.2957,
+    "tool_calls_per_correct_solution_mean": 16.4844,
+    "tool_calls_per_correct_solution_std": 2.8374,
+    "strategy_distribution_total": {
+      "mcts_like": 108,
+      "dfs_like": 142
+    }
+  }
+}
+Wrote: /scratch/ap7897/dir_std/artifacts/fairy_sweep_planning/summary.json
+[Tue Apr 28 23:12:20 +04 2026] Fairy sweep completed

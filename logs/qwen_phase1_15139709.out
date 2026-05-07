@@ -1,0 +1,15 @@
+[Mon Apr 27 09:32:28 +04 2026] Starting qwen_phase1 job
+Using model: Qwen/Qwen2.5-7B-Instruct
+Working directory: /scratch/ap7897/dir_std
+{
+  "qwen_legal_only": {
+    "task_success_rate": 0.22,
+    "hallucination_rate": 0.0,
+    "avg_tool_calls_per_task": 2.0,
+    "tool_calls_per_correct_solution": 2.0,
+    "strategy_distribution": {
+      "random": 50
+    }
+  }
+}
+[Mon Apr 27 09:33:19 +04 2026] Job completed

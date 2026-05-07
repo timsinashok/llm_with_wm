@@ -1,0 +1,2 @@
+ERROR: artifacts/fairy_sweep_planning/traces.json not found.
+Submit qwen_fairy_sweep_nvidia.sbatch with --save-traces (already set) first.

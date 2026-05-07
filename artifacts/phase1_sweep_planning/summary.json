@@ -1,0 +1,510 @@
+{
+  "config": {
+    "condition": "all_with_qwen",
+    "num_tasks": 50,
+    "depth": 3,
+    "seed_start": 1,
+    "num_seeds": 5,
+    "qwen_model": "Qwen/Qwen2.5-7B-Instruct",
+    "max_new_tokens": 128,
+    "qwen_max_steps": 8,
+    "task_mode": "planning_3ply"
+  },
+  "aggregate": {
+    "no_tool": {
+      "n_seeds": 5,
+      "task_success_rate_mean": 0.148,
+      "task_success_rate_std": 0.0415,
+      "hallucination_rate_mean": 0.16,
+      "hallucination_rate_std": 0.02,
+      "avg_tool_calls_per_task_mean": 0.0,
+      "avg_tool_calls_per_task_std": 0.0,
+      "tool_calls_per_correct_solution_mean": 0.0,
+      "tool_calls_per_correct_solution_std": 0.0,
+      "strategy_distribution_total": {
+        "random": 250
+      }
+    },
+    "qwen_no_tool": {
+      "n_seeds": 5,
+      "task_success_rate_mean": 0.104,
+      "task_success_rate_std": 0.0329,
+      "hallucination_rate_mean": 0.308,
+      "hallucination_rate_std": 0.0923,
+      "avg_tool_calls_per_task_mean": 0.0,
+      "avg_tool_calls_per_task_std": 0.0,
+      "tool_calls_per_correct_solution_mean": 0.0,
+      "tool_calls_per_correct_solution_std": 0.0,
+      "strategy_distribution_total": {
+        "random": 250
+      }
+    },
+    "legal_only": {
+      "n_seeds": 5,
+      "task_success_rate_mean": 0.18,
+      "task_success_rate_std": 0.04,
+      "hallucination_rate_mean": 0.0,
+      "hallucination_rate_std": 0.0,
+      "avg_tool_calls_per_task_mean": 1.0,
+      "avg_tool_calls_per_task_std": 0.0,
+      "tool_calls_per_correct_solution_mean": 1.0,
+      "tool_calls_per_correct_solution_std": 0.0,
+      "strategy_distribution_total": {
+        "random": 250
+      }
+    },
+    "one_step_sim": {
+      "n_seeds": 5,
+      "task_success_rate_mean": 0.164,
+      "task_success_rate_std": 0.041,
+      "hallucination_rate_mean": 0.0,
+      "hallucination_rate_std": 0.0,
+      "avg_tool_calls_per_task_mean": 11.672,
+      "avg_tool_calls_per_task_std": 0.3116,
+      "tool_calls_per_correct_solution_mean": 11.19,
+      "tool_calls_per_correct_solution_std": 0.6076,
+      "strategy_distribution_total": {
+        "dfs_like": 250
+      }
+    },
+    "n_step_sim": {
+      "n_seeds": 5,
+      "task_success_rate_mean": 0.292,
+      "task_success_rate_std": 0.0701,
+      "hallucination_rate_mean": 0.0,
+      "hallucination_rate_std": 0.0,
+      "avg_tool_calls_per_task_mean": 1243.768,
+      "avg_tool_calls_per_task_std": 97.6986,
+      "tool_calls_per_correct_solution_mean": 1143.754,
+      "tool_calls_per_correct_solution_std": 150.2127,
+      "strategy_distribution_total": {
+        "dfs_like": 250
+      }
+    },
+    "with_evaluator": {
+      "n_seeds": 5,
+      "task_success_rate_mean": 1.0,
+      "task_success_rate_std": 0.0,
+      "hallucination_rate_mean": 0.0,
+      "hallucination_rate_std": 0.0,
+      "avg_tool_calls_per_task_mean": 2243.752,
+      "avg_tool_calls_per_task_std": 183.6398,
+      "tool_calls_per_correct_solution_mean": 2243.752,
+      "tool_calls_per_correct_solution_std": 183.6398,
+      "strategy_distribution_total": {
+        "dfs_like": 250
+      }
+    },
+    "qwen_legal_only": {
+      "n_seeds": 5,
+      "task_success_rate_mean": 0.148,
+      "task_success_rate_std": 0.0576,
+      "hallucination_rate_mean": 0.0,
+      "hallucination_rate_std": 0.0,
+      "avg_tool_calls_per_task_mean": 2.152,
+      "avg_tool_calls_per_task_std": 0.5444,
+      "tool_calls_per_correct_solution_mean": 4.2,
+      "tool_calls_per_correct_solution_std": 2.1873,
+      "strategy_distribution_total": {
+        "random": 238,
+        "dfs_like": 12
+      }
+    },
+    "qwen_react": {
+      "n_seeds": 5,
+      "task_success_rate_mean": 0.184,
+      "task_success_rate_std": 0.0477,
+      "hallucination_rate_mean": 0.0,
+      "hallucination_rate_std": 0.0,
+      "avg_tool_calls_per_task_mean": 5.184,
+      "avg_tool_calls_per_task_std": 0.1915,
+      "tool_calls_per_correct_solution_mean": 5.452,
+      "tool_calls_per_correct_solution_std": 1.0422,
+      "strategy_distribution_total": {
+        "dfs_like": 238,
+        "mcts_like": 12
+      }
+    }
+  },
+  "per_seed": {
+    "1": {
+      "no_tool": {
+        "task_success_rate": 0.18,
+        "hallucination_rate": 0.18,
+        "avg_tool_calls_per_task": 0.0,
+        "tool_calls_per_correct_solution": 0.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "qwen_no_tool": {
+        "task_success_rate": 0.08,
+        "hallucination_rate": 0.38,
+        "avg_tool_calls_per_task": 0.0,
+        "tool_calls_per_correct_solution": 0.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "legal_only": {
+        "task_success_rate": 0.2,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 1.0,
+        "tool_calls_per_correct_solution": 1.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "one_step_sim": {
+        "task_success_rate": 0.2,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 11.52,
+        "tool_calls_per_correct_solution": 11.4,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "n_step_sim": {
+        "task_success_rate": 0.28,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 1209.72,
+        "tool_calls_per_correct_solution": 1097.29,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "with_evaluator": {
+        "task_success_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 2178.6,
+        "tool_calls_per_correct_solution": 2178.6,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "qwen_legal_only": {
+        "task_success_rate": 0.2,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 2.76,
+        "tool_calls_per_correct_solution": 5.0,
+        "strategy_distribution": {
+          "random": 46,
+          "dfs_like": 4
+        }
+      },
+      "qwen_react": {
+        "task_success_rate": 0.16,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 4.98,
+        "tool_calls_per_correct_solution": 4.5,
+        "strategy_distribution": {
+          "dfs_like": 45,
+          "mcts_like": 5
+        }
+      }
+    },
+    "2": {
+      "no_tool": {
+        "task_success_rate": 0.12,
+        "hallucination_rate": 0.18,
+        "avg_tool_calls_per_task": 0.0,
+        "tool_calls_per_correct_solution": 0.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "qwen_no_tool": {
+        "task_success_rate": 0.12,
+        "hallucination_rate": 0.16,
+        "avg_tool_calls_per_task": 0.0,
+        "tool_calls_per_correct_solution": 0.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "legal_only": {
+        "task_success_rate": 0.24,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 1.0,
+        "tool_calls_per_correct_solution": 1.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "one_step_sim": {
+        "task_success_rate": 0.18,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 11.8,
+        "tool_calls_per_correct_solution": 11.22,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "n_step_sim": {
+        "task_success_rate": 0.38,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 1291.16,
+        "tool_calls_per_correct_solution": 1282.89,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "with_evaluator": {
+        "task_success_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 2332.52,
+        "tool_calls_per_correct_solution": 2332.52,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "qwen_legal_only": {
+        "task_success_rate": 0.18,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 2.04,
+        "tool_calls_per_correct_solution": 6.78,
+        "strategy_distribution": {
+          "random": 48,
+          "dfs_like": 2
+        }
+      },
+      "qwen_react": {
+        "task_success_rate": 0.26,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 5.12,
+        "tool_calls_per_correct_solution": 4.92,
+        "strategy_distribution": {
+          "dfs_like": 47,
+          "mcts_like": 3
+        }
+      }
+    },
+    "3": {
+      "no_tool": {
+        "task_success_rate": 0.2,
+        "hallucination_rate": 0.14,
+        "avg_tool_calls_per_task": 0.0,
+        "tool_calls_per_correct_solution": 0.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "qwen_no_tool": {
+        "task_success_rate": 0.14,
+        "hallucination_rate": 0.38,
+        "avg_tool_calls_per_task": 0.0,
+        "tool_calls_per_correct_solution": 0.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "legal_only": {
+        "task_success_rate": 0.14,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 1.0,
+        "tool_calls_per_correct_solution": 1.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "one_step_sim": {
+        "task_success_rate": 0.2,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 11.2,
+        "tool_calls_per_correct_solution": 11.0,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "n_step_sim": {
+        "task_success_rate": 0.2,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 1087.5,
+        "tool_calls_per_correct_solution": 1138.3,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "with_evaluator": {
+        "task_success_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 1950.54,
+        "tool_calls_per_correct_solution": 1950.54,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "qwen_legal_only": {
+        "task_success_rate": 0.18,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 1.4,
+        "tool_calls_per_correct_solution": 3.22,
+        "strategy_distribution": {
+          "random": 49,
+          "dfs_like": 1
+        }
+      },
+      "qwen_react": {
+        "task_success_rate": 0.16,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 5.16,
+        "tool_calls_per_correct_solution": 5.5,
+        "strategy_distribution": {
+          "dfs_like": 48,
+          "mcts_like": 2
+        }
+      }
+    },
+    "4": {
+      "no_tool": {
+        "task_success_rate": 0.1,
+        "hallucination_rate": 0.16,
+        "avg_tool_calls_per_task": 0.0,
+        "tool_calls_per_correct_solution": 0.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "qwen_no_tool": {
+        "task_success_rate": 0.12,
+        "hallucination_rate": 0.28,
+        "avg_tool_calls_per_task": 0.0,
+        "tool_calls_per_correct_solution": 0.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "legal_only": {
+        "task_success_rate": 0.16,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 1.0,
+        "tool_calls_per_correct_solution": 1.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "one_step_sim": {
+        "task_success_rate": 0.12,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 11.88,
+        "tool_calls_per_correct_solution": 12.0,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "n_step_sim": {
+        "task_success_rate": 0.26,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 1306.82,
+        "tool_calls_per_correct_solution": 920.0,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "with_evaluator": {
+        "task_success_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 2363.46,
+        "tool_calls_per_correct_solution": 2363.46,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "qwen_legal_only": {
+        "task_success_rate": 0.12,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 2.6,
+        "tool_calls_per_correct_solution": 5.0,
+        "strategy_distribution": {
+          "random": 47,
+          "dfs_like": 3
+        }
+      },
+      "qwen_react": {
+        "task_success_rate": 0.14,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 5.16,
+        "tool_calls_per_correct_solution": 5.14,
+        "strategy_distribution": {
+          "dfs_like": 48,
+          "mcts_like": 2
+        }
+      }
+    },
+    "5": {
+      "no_tool": {
+        "task_success_rate": 0.14,
+        "hallucination_rate": 0.14,
+        "avg_tool_calls_per_task": 0.0,
+        "tool_calls_per_correct_solution": 0.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "qwen_no_tool": {
+        "task_success_rate": 0.06,
+        "hallucination_rate": 0.34,
+        "avg_tool_calls_per_task": 0.0,
+        "tool_calls_per_correct_solution": 0.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "legal_only": {
+        "task_success_rate": 0.16,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 1.0,
+        "tool_calls_per_correct_solution": 1.0,
+        "strategy_distribution": {
+          "random": 50
+        }
+      },
+      "one_step_sim": {
+        "task_success_rate": 0.12,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 11.96,
+        "tool_calls_per_correct_solution": 10.33,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "n_step_sim": {
+        "task_success_rate": 0.34,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 1323.64,
+        "tool_calls_per_correct_solution": 1280.29,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "with_evaluator": {
+        "task_success_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 2393.64,
+        "tool_calls_per_correct_solution": 2393.64,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      },
+      "qwen_legal_only": {
+        "task_success_rate": 0.06,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 1.96,
+        "tool_calls_per_correct_solution": 1.0,
+        "strategy_distribution": {
+          "random": 48,
+          "dfs_like": 2
+        }
+      },
+      "qwen_react": {
+        "task_success_rate": 0.2,
+        "hallucination_rate": 0.0,
+        "avg_tool_calls_per_task": 5.5,
+        "tool_calls_per_correct_solution": 7.2,
+        "strategy_distribution": {
+          "dfs_like": 50
+        }
+      }
+    }
+  }
+}

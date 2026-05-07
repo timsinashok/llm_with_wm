@@ -1,0 +1,494 @@
+[Thu May  7 10:53:52 +04 2026] Starting trace analysis
+Loaded 4 condition(s) from artifacts/fairy_sweep_planning/traces.json
+  qwen_legal_only: 1000 task records
+  qwen_no_tool: 1000 task records
+  qwen_react: 1000 task records
+  qwen_rules_no_tool: 1000 task records
+
+======================================================================
+  PER-CONDITION SUMMARY
+======================================================================
+
+  Condition : qwen_legal_only
+  Tasks     : 1000
+  Success   : 98/1000 (9.8%)
+  Hallucin. : 0/1000 (0.0%)
+  Avg calls (success) : 1.00
+  Avg calls (failure) : 1.00
+  Strategies: random:100%
+
+  Condition : qwen_no_tool
+  Tasks     : 1000
+  Success   : 2/1000 (0.2%)
+  Hallucin. : 976/1000 (97.6%)
+  Avg calls (success) : 0.00
+  Avg calls (failure) : 0.00
+  Strategies: random:100%
+
+  Condition : qwen_react
+  Tasks     : 1000
+  Success   : 327/1000 (32.7%)
+  Hallucin. : 0/1000 (0.0%)
+  Avg calls (success) : 37.41
+  Avg calls (failure) : 9.58
+  Strategies: dfs_like:64%, mcts_like:36%
+
+  Condition : qwen_rules_no_tool
+  Tasks     : 1000
+  Success   : 7/1000 (0.7%)
+  Hallucin. : 927/1000 (92.7%)
+  Avg calls (success) : 0.00
+  Avg calls (failure) : 0.00
+  Strategies: random:100%
+
+======================================================================
+  qwen_react FIRST ACTION DISTRIBUTION (n=1000)
+======================================================================
+  get_legal_moves               : 1000  (100.0%)
+
+======================================================================
+  CASE A: qwen_react SUCCESS but qwen_no_tool FAILED  (327 cases, showing 5)
+  (These tasks show where tool use concretely helped)
+======================================================================
+
+  --- Example 1: tool-use win ---
+<no board data>
+  Oracle target move(s): (1,5) -> (2,6)
+
+  [qwen_react] chosen=(1,5) -> (2,6), success=True, hallucination=False
+  Tool calls (54):
+     1. get_legal_moves(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'count': 22})
+     2. get_legal_moves(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'count': 22})
+     3. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 0, 4]})
+     4. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 0, 5]})
+     5. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 0, 4]})
+     6. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 0, 5]})
+     7. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 0, 6]})
+     8. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 0, 6]})
+     9. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 0, 6]})
+    10. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 0, 4]})
+    11. evaluate_position(payload={'state': 'k...K.../......../......p./......../......../..c...C./N......./........|O', 'score': 5.0})
+    12. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 0, 5]})
+    13. evaluate_position(payload={'state': 'k....K../......../......p./......../......../..c...C./N......./........|O', 'score': 5.0})
+    14. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 0, 6]})
+    15. evaluate_position(payload={'state': 'k.....K./......../......p./......../......../..c...C./N......./........|O', 'score': 5.0})
+    16. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 1, 4]})
+    17. evaluate_position(payload={'state': 'k......./....K.../......p./......../......../..c...C./N......./........|O', 'score': 5.0})
+    18. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 1, 6]})
+    19. evaluate_position(payload={'state': 'k......./......K./......p./......../......../..c...C./N......./........|O', 'score': 5.0})
+    20. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 2, 4]})
+    21. evaluate_position(payload={'state': 'k......./......../....K.p./......../......../..c...C./N......./........|O', 'score': 5.0})
+    22. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 2, 5]})
+    23. evaluate_position(payload={'state': 'k......./......../.....Kp./......../......../..c...C./N......./........|O', 'score': 5.0})
+    24. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [1, 5, 2, 6]})
+    25. evaluate_position(payload={'state': 'k......./......../......K./......../......../..c...C./N......./........|O', 'score': 6.0})
+    26. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [6, 0, 3, 1]})
+    27. evaluate_position(payload={'state': 'k......./.....K../......p./.N....../......../..c...C./......../........|O', 'score': 5.0})
+    28. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [6, 0, 7, 3]})
+    29. evaluate_position(payload={'state': 'k......./.....K../......p./......../......../..c...C./......../...N....|O', 'score': 5.0})
+    30. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [6, 0, 5, 3]})
+    31. evaluate_position(payload={'state': 'k......./.....K../......p./......../......../..cN..C./......../........|O', 'score': 5.0})
+    32. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [5, 6, 4, 5]})
+    33. evaluate_position(payload={'state': 'k......./.....K../......p./......../.....C../..c...../N......./........|O', 'score': 5.0})
+    34. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [5, 6, 3, 4]})
+    35. evaluate_position(payload={'state': 'k......./.....K../......p./....C.../......../..c...../N......./........|O', 'score': 5.0})
+    36. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [5, 6, 2, 3]})
+    37. evaluate_position(payload={'state': 'k......./.....K../...C..p./......../......../..c...../N......./........|O', 'score': 5.0})
+    38. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [5, 6, 4, 7]})
+    39. evaluate_position(payload={'state': 'k......./.....K../......p./......../.......C/..c...../N......./........|O', 'score': 5.0})
+    40. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [5, 6, 6, 5]})
+    41. evaluate_position(payload={'state': 'k......./.....K../......p./......../......../..c...../N....C../........|O', 'score': 5.0})
+    42. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [5, 6, 7, 4]})
+    43. evaluate_position(payload={'state': 'k......./.....K../......p./......../......../..c...../N......./....C...|O', 'score': 5.0})
+    44. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [5, 6, 6, 7]})
+    45. evaluate_position(payload={'state': 'k......./.....K../......p./......../......../..c...../N......C/........|O', 'score': 5.0})
+    46. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [5, 6, 4, 6]})
+    47. evaluate_position(payload={'state': 'k......./.....K../......p./......../......C./..c...../N......./........|O', 'score': 5.0})
+    48. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [5, 6, 6, 6]})
+    49. evaluate_position(payload={'state': 'k......./.....K../......p./......../......../..c...../N.....C./........|O', 'score': 5.0})
+    50. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [5, 6, 5, 5]})
+    51. evaluate_position(payload={'state': 'k......./.....K../......p./......../......../..c..C../N......./........|O', 'score': 5.0})
+    52. simulate_move(payload={'state': 'k......./.....K../......p./......../......../..c...C./N......./........|X', 'move': [5, 6, 5, 7]})
+    53. evaluate_position(payload={'state': 'k......./.....K../......p./......../......../..c....C/N......./........|O', 'score': 5.0})
+    54. submit_final_answer(payload={'moves': [[1, 5, 2, 6]]})
+
+  [qwen_no_tool] chosen=(7,1) -> (5,3), success=False, hallucination=True
+
+  --- Example 2: tool-use win ---
+<no board data>
+  Oracle target move(s): (2,2) -> (3,1)
+
+  [qwen_react] chosen=(2,2) -> (3,1), success=True, hallucination=False
+  Tool calls (52):
+     1. get_legal_moves(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'count': 21})
+     2. get_legal_moves(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'count': 21})
+     3. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [6, 0, 5, 0]})
+     4. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [6, 0, 5, 1]})
+     5. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [6, 0, 5, 0]})
+     6. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [6, 0, 5, 1]})
+     7. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [6, 0, 6, 1]})
+     8. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [6, 0, 6, 1]})
+     9. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [6, 0, 6, 1]})
+    10. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [6, 0, 5, 0]})
+    11. evaluate_position(payload={'state': '......../k...P.../..C...../.c....../......../K.N...c./......../........|O', 'score': -1.0})
+    12. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [6, 0, 5, 1]})
+    13. evaluate_position(payload={'state': '......../k...P.../..C...../.c....../......../.KN...c./......../........|O', 'score': -1.0})
+    14. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [6, 0, 6, 1]})
+    15. evaluate_position(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./.K....../........|O', 'score': -1.0})
+    16. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [6, 0, 7, 0]})
+    17. evaluate_position(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./......../K.......|O', 'score': -1.0})
+    18. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [6, 0, 7, 1]})
+    19. evaluate_position(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./......../.K......|O', 'score': -1.0})
+    20. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [2, 2, 1, 1]})
+    21. evaluate_position(payload={'state': '......../kC..P.../......../.c....../......../..N...c./K......./........|O', 'score': -1.0})
+    22. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [2, 2, 0, 0]})
+    23. evaluate_position(payload={'state': 'C......./k...P.../......../.c....../......../..N...c./K......./........|O', 'score': -1.0})
+    24. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [2, 2, 1, 3]})
+    25. evaluate_position(payload={'state': '......../k..CP.../......../.c....../......../..N...c./K......./........|O', 'score': -1.0})
+    26. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [2, 2, 0, 4]})
+    27. evaluate_position(payload={'state': '....C.../k...P.../......../.c....../......../..N...c./K......./........|O', 'score': -1.0})
+    28. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [2, 2, 3, 1]})
+    29. evaluate_position(payload={'state': '......../k...P.../......../.C....../......../..N...c./K......./........|O', 'score': 7.0})
+    30. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [2, 2, 3, 3]})
+    31. evaluate_position(payload={'state': '......../k...P.../......../.c.C..../......../..N...c./K......./........|O', 'score': -1.0})
+    32. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [2, 2, 4, 4]})
+    33. evaluate_position(payload={'state': '......../k...P.../......../.c....../....C.../..N...c./K......./........|O', 'score': -1.0})
+    34. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [2, 2, 5, 5]})
+    35. evaluate_position(payload={'state': '......../k...P.../......../.c....../......../..N..Cc./K......./........|O', 'score': -1.0})
+    36. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [2, 2, 1, 2]})
+    37. evaluate_position(payload={'state': '......../k.C.P.../......../.c....../......../..N...c./K......./........|O', 'score': -1.0})
+    38. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [2, 2, 3, 2]})
+    39. evaluate_position(payload={'state': '......../k...P.../......../.cC...../......../..N...c./K......./........|O', 'score': -1.0})
+    40. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [2, 2, 2, 1]})
+    41. evaluate_position(payload={'state': '......../k...P.../.C....../.c....../......../..N...c./K......./........|O', 'score': -1.0})
+    42. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [2, 2, 2, 3]})
+    43. evaluate_position(payload={'state': '......../k...P.../...C..../.c....../......../..N...c./K......./........|O', 'score': -1.0})
+    44. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [5, 2, 2, 3]})
+    45. evaluate_position(payload={'state': '......../k...P.../..CN..../.c....../......../......c./K......./........|O', 'score': -1.0})
+    46. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [5, 2, 2, 1]})
+    47. evaluate_position(payload={'state': '......../k...P.../.NC...../.c....../......../......c./K......./........|O', 'score': -1.0})
+    48. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [5, 2, 6, 5]})
+    49. evaluate_position(payload={'state': '......../k...P.../..C...../.c....../......../......c./K....N../........|O', 'score': -1.0})
+    50. simulate_move(payload={'state': '......../k...P.../..C...../.c....../......../..N...c./K......./........|X', 'move': [5, 2, 4, 5]})
+    51. evaluate_position(payload={'state': '......../k...P.../..C...../.c....../.....N../......c./K......./........|O', 'score': -1.0})
+    52. submit_final_answer(payload={'moves': [[2, 2, 3, 1]]})
+
+  [qwen_no_tool] chosen=(7,4) -> (5,2), success=False, hallucination=True
+
+  --- Example 3: tool-use win ---
+<no board data>
+  Oracle target move(s): (5,5) -> (3,3), (3,4) -> (3,3)
+
+  [qwen_react] chosen=(5,5) -> (3,3), success=True, hallucination=False
+  Tool calls (86):
+     1. get_legal_moves(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'count': 38})
+     2. get_legal_moves(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'count': 38})
+     3. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [0, 3, 0, 2]})
+     4. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [0, 3, 0, 4]})
+     5. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [0, 3, 1, 2]})
+     6. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [0, 3, 1, 3]})
+     7. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [0, 3, 0, 2]})
+     8. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [0, 3, 1, 3]})
+     9. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [0, 3, 1, 3]})
+    10. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [0, 3, 0, 2]})
+    11. evaluate_position(payload={'state': '..K...p./......../.......k/...pC.../......../.....C../...p...C/........|O', 'score': 21.0})
+    12. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [0, 3, 0, 4]})
+    13. evaluate_position(payload={'state': '....K.p./......../.......k/...pC.../......../.....C../...p...C/........|O', 'score': 21.0})
+    14. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [0, 3, 1, 2]})
+    15. evaluate_position(payload={'state': '......p./..K...../.......k/...pC.../......../.....C../...p...C/........|O', 'score': 21.0})
+    16. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [0, 3, 1, 3]})
+    17. evaluate_position(payload={'state': '......p./...K..../.......k/...pC.../......../.....C../...p...C/........|O', 'score': 21.0})
+    18. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [0, 3, 1, 4]})
+    19. evaluate_position(payload={'state': '......p./....K.../.......k/...pC.../......../.....C../...p...C/........|O', 'score': 21.0})
+    20. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [6, 7, 5, 6]})
+    21. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../......../.....CC./...p..../........|O', 'score': 21.0})
+    22. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [6, 7, 4, 5]})
+    23. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../.....C../.....C../...p..../........|O', 'score': 21.0})
+    24. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [6, 7, 7, 6]})
+    25. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p..../......C.|O', 'score': 21.0})
+    26. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [6, 7, 5, 7]})
+    27. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../......../.....C.C/...p..../........|O', 'score': 21.0})
+    28. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [6, 7, 7, 7]})
+    29. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p..../.......C|O', 'score': 21.0})
+    30. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [6, 7, 6, 6]})
+    31. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p..C./........|O', 'score': 21.0})
+    32. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [5, 5, 4, 4]})
+    33. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../....C.../......../...p...C/........|O', 'score': 21.0})
+    34. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [5, 5, 3, 3]})
+    35. evaluate_position(payload={'state': '...K..p./......../.......k/...CC.../......../......../...p...C/........|O', 'score': 22.0})
+    36. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [5, 5, 4, 6]})
+    37. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../......C./......../...p...C/........|O', 'score': 21.0})
+    38. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [5, 5, 3, 7]})
+    39. evaluate_position(payload={'state': '...K..p./......../.......k/...pC..C/......../......../...p...C/........|O', 'score': 21.0})
+    40. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [5, 5, 6, 4]})
+    41. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../......../......../...pC..C/........|O', 'score': 21.0})
+    42. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [5, 5, 7, 3]})
+    43. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../......../......../...p...C/...C....|O', 'score': 21.0})
+    44. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [5, 5, 6, 6]})
+    45. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../......../......../...p..CC/........|O', 'score': 21.0})
+    46. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [5, 5, 7, 7]})
+    47. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../......../......../...p...C/.......C|O', 'score': 21.0})
+    48. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [5, 5, 4, 5]})
+    49. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../.....C../......../...p...C/........|O', 'score': 21.0})
+    50. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [5, 5, 6, 5]})
+    51. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../......../......../...p.C.C/........|O', 'score': 21.0})
+    52. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [5, 5, 5, 4]})
+    53. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../......../....C.../...p...C/........|O', 'score': 21.0})
+    54. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [5, 5, 5, 6]})
+    55. evaluate_position(payload={'state': '...K..p./......../.......k/...pC.../......../......C./...p...C/........|O', 'score': 21.0})
+    56. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 2, 3]})
+    57. evaluate_position(payload={'state': '...K..p./......../...C...k/...p..../......../.....C../...p...C/........|O', 'score': 21.0})
+    58. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 1, 2]})
+    59. evaluate_position(payload={'state': '...K..p./..C...../.......k/...p..../......../.....C../...p...C/........|O', 'score': 21.0})
+    60. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 0, 1]})
+    61. evaluate_position(payload={'state': '.C.K..p./......../.......k/...p..../......../.....C../...p...C/........|O', 'score': 21.0})
+    62. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 2, 5]})
+    63. evaluate_position(payload={'state': '...K..p./......../.....C.k/...p..../......../.....C../...p...C/........|O', 'score': 21.0})
+    64. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 1, 6]})
+    65. evaluate_position(payload={'state': '...K..p./......C./.......k/...p..../......../.....C../...p...C/........|O', 'score': 21.0})
+    66. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 0, 7]})
+    67. evaluate_position(payload={'state': '...K..pC/......../.......k/...p..../......../.....C../...p...C/........|O', 'score': 21.0})
+    68. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 4, 3]})
+    69. evaluate_position(payload={'state': '...K..p./......../.......k/...p..../...C..../.....C../...p...C/........|O', 'score': 21.0})
+    70. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 5, 2]})
+    71. evaluate_position(payload={'state': '...K..p./......../.......k/...p..../......../..C..C../...p...C/........|O', 'score': 21.0})
+    72. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 6, 1]})
+    73. evaluate_position(payload={'state': '...K..p./......../.......k/...p..../......../.....C../.C.p...C/........|O', 'score': 21.0})
+    74. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 4, 5]})
+    75. evaluate_position(payload={'state': '...K..p./......../.......k/...p..../.....C../.....C../...p...C/........|O', 'score': 21.0})
+    76. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 5, 6]})
+    77. evaluate_position(payload={'state': '...K..p./......../.......k/...p..../......../.....CC./...p...C/........|O', 'score': 21.0})
+    78. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 2, 4]})
+    79. evaluate_position(payload={'state': '...K..p./......../....C..k/...p..../......../.....C../...p...C/........|O', 'score': 21.0})
+    80. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 4, 4]})
+    81. evaluate_position(payload={'state': '...K..p./......../.......k/...p..../....C.../.....C../...p...C/........|O', 'score': 21.0})
+    82. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 3, 3]})
+    83. evaluate_position(payload={'state': '...K..p./......../.......k/...C..../......../.....C../...p...C/........|O', 'score': 22.0})
+    84. simulate_move(payload={'state': '...K..p./......../.......k/...pC.../......../.....C../...p...C/........|X', 'move': [3, 4, 3, 5]})
+    85. evaluate_position(payload={'state': '...K..p./......../.......k/...p.C../......../.....C../...p...C/........|O', 'score': 21.0})
+    86. submit_final_answer(payload={'moves': [[5, 5, 3, 3]]})
+
+  [qwen_no_tool] chosen=(2,4) -> (7,4), success=False, hallucination=True
+
+  --- Example 4: tool-use win ---
+<no board data>
+  Oracle target move(s): (1,2) -> (0,5)
+
+  [qwen_react] chosen=(1,2) -> (0,5), success=True, hallucination=False
+  Tool calls (30):
+     1. get_legal_moves(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'count': 10})
+     2. get_legal_moves(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'count': 10})
+     3. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [2, 4, 1, 3]})
+     4. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [2, 4, 1, 4]})
+     5. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [2, 4, 1, 5]})
+     6. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [2, 4, 2, 3]})
+     7. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [2, 4, 1, 3]})
+     8. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [2, 4, 2, 3]})
+     9. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [2, 4, 2, 3]})
+    10. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [2, 4, 1, 3]})
+    11. evaluate_position(payload={'state': '.....c../..NK..../.....P../......../......../......../.c.....k/........|O', 'score': -9.0})
+    12. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [2, 4, 1, 4]})
+    13. evaluate_position(payload={'state': '.....c../..N.K.../.....P../......../......../......../.c.....k/........|O', 'score': -9.0})
+    14. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [2, 4, 1, 5]})
+    15. evaluate_position(payload={'state': '.....c../..N..K../.....P../......../......../......../.c.....k/........|O', 'score': -9.0})
+    16. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [2, 4, 2, 3]})
+    17. evaluate_position(payload={'state': '.....c../..N...../...K.P../......../......../......../.c.....k/........|O', 'score': -9.0})
+    18. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [2, 4, 3, 3]})
+    19. evaluate_position(payload={'state': '.....c../..N...../.....P../...K..../......../......../.c.....k/........|O', 'score': -9.0})
+    20. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [2, 4, 3, 4]})
+    21. evaluate_position(payload={'state': '.....c../..N...../.....P../....K.../......../......../.c.....k/........|O', 'score': -9.0})
+    22. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [2, 4, 3, 5]})
+    23. evaluate_position(payload={'state': '.....c../..N...../.....P../.....K../......../......../.c.....k/........|O', 'score': -9.0})
+    24. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [1, 2, 4, 3]})
+    25. evaluate_position(payload={'state': '.....c../......../....KP../......../...N..../......../.c.....k/........|O', 'score': -9.0})
+    26. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [1, 2, 4, 1]})
+    27. evaluate_position(payload={'state': '.....c../......../....KP../......../.N....../......../.c.....k/........|O', 'score': -9.0})
+    28. simulate_move(payload={'state': '.....c../..N...../....KP../......../......../......../.c.....k/........|X', 'move': [1, 2, 0, 5]})
+    29. evaluate_position(payload={'state': '.....N../......../....KP../......../......../......../.c.....k/........|O', 'score': -1.0})
+    30. submit_final_answer(payload={'moves': [[1, 2, 0, 5]]})
+
+  [qwen_no_tool] chosen=(7,3) -> (6,2), success=False, hallucination=True
+
+  --- Example 5: tool-use win ---
+<no board data>
+  Oracle target move(s): (6,6) -> (3,5)
+
+  [qwen_react] chosen=(6,6) -> (3,5), success=True, hallucination=False
+  Tool calls (40):
+     1. get_legal_moves(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'count': 15})
+     2. get_legal_moves(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'count': 15})
+     3. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 0, 0]})
+     4. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 0, 1]})
+     5. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 0, 2]})
+     6. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 0, 0]})
+     7. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 0, 2]})
+     8. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 0, 2]})
+     9. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 0, 2]})
+    10. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 0, 0]})
+    11. evaluate_position(payload={'state': 'K......./......k./......../.....p../......../......../......N./..N.....|O', 'score': 11.0})
+    12. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 0, 1]})
+    13. evaluate_position(payload={'state': '.K....../......k./......../.....p../......../......../......N./..N.....|O', 'score': 11.0})
+    14. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 0, 2]})
+    15. evaluate_position(payload={'state': '..K...../......k./......../.....p../......../......../......N./..N.....|O', 'score': 11.0})
+    16. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 1, 0]})
+    17. evaluate_position(payload={'state': '......../K.....k./......../.....p../......../......../......N./..N.....|O', 'score': 11.0})
+    18. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 1, 2]})
+    19. evaluate_position(payload={'state': '......../..K...k./......../.....p../......../......../......N./..N.....|O', 'score': 11.0})
+    20. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 2, 0]})
+    21. evaluate_position(payload={'state': '......../......k./K......./.....p../......../......../......N./..N.....|O', 'score': 11.0})
+    22. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 2, 1]})
+    23. evaluate_position(payload={'state': '......../......k./.K....../.....p../......../......../......N./..N.....|O', 'score': 11.0})
+    24. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [1, 1, 2, 2]})
+    25. evaluate_position(payload={'state': '......../......k./..K...../.....p../......../......../......N./..N.....|O', 'score': 11.0})
+    26. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [7, 2, 4, 3]})
+    27. evaluate_position(payload={'state': '......../.K....k./......../.....p../...N..../......../......N./........|O', 'score': 11.0})
+    28. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [7, 2, 4, 1]})
+    29. evaluate_position(payload={'state': '......../.K....k./......../.....p../.N....../......../......N./........|O', 'score': 11.0})
+    30. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [7, 2, 6, 5]})
+    31. evaluate_position(payload={'state': '......../.K....k./......../.....p../......../......../.....NN./........|O', 'score': 11.0})
+    32. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [6, 6, 3, 7]})
+    33. evaluate_position(payload={'state': '......../.K....k./......../.....p.N/......../......../......../..N.....|O', 'score': 11.0})
+    34. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [6, 6, 3, 5]})
+    35. evaluate_position(payload={'state': '......../.K....k./......../.....N../......../......../......../..N.....|O', 'score': 12.0})
+    36. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [6, 6, 7, 3]})
+    37. evaluate_position(payload={'state': '......../.K....k./......../.....p../......../......../......../..NN....|O', 'score': 11.0})
+    38. simulate_move(payload={'state': '......../.K....k./......../.....p../......../......../......N./..N.....|X', 'move': [6, 6, 5, 3]})
+    39. evaluate_position(payload={'state': '......../.K....k./......../.....p../......../...N..../......../..N.....|O', 'score': 11.0})
+    40. submit_final_answer(payload={'moves': [[6, 6, 3, 5]]})
+
+  [qwen_no_tool] chosen=(5,7) -> (7,5), success=False, hallucination=True
+
+======================================================================
+  CASE B: qwen_rules_no_tool SUCCESS but qwen_no_tool FAILED  (7 cases, showing 5)
+  (These tasks show where rule knowledge alone helped)
+======================================================================
+
+  --- Example 1: rules win ---
+<no board data>
+  Oracle target move(s): (5,4) -> (2,5), (5,4) -> (2,3), (5,4) -> (6,7), (5,4) -> (4,7), (5,4) -> (4,1)
+
+  [qwen_rules_no_tool] chosen=(5,4) -> (2,5), success=True, hallucination=False
+  Tool calls (1):
+     1. submit_final_answer(payload={'moves': [[5, 4, 2, 5]]})
+
+  [qwen_no_tool] chosen=(7,0) -> (5,1), success=False, hallucination=True
+
+  --- Example 2: rules win ---
+<no board data>
+  Oracle target move(s): (5,4) -> (6,5)
+
+  [qwen_rules_no_tool] chosen=(5,4) -> (6,5), success=True, hallucination=False
+  Tool calls (1):
+     1. submit_final_answer(payload={'moves': [[5, 4, 6, 5]]})
+
+  [qwen_no_tool] chosen=(5,6) -> (4,5), success=False, hallucination=True
+
+  --- Example 3: rules win ---
+<no board data>
+  Oracle target move(s): (3,1) -> (3,2), (3,1) -> (4,0), (3,1) -> (4,1), (3,1) -> (4,2)
+
+  [qwen_rules_no_tool] chosen=(3,1) -> (4,2), success=True, hallucination=False
+  Tool calls (1):
+     1. submit_final_answer(payload={'moves': [[3, 1, 4, 2]]})
+
+  [qwen_no_tool] chosen=(2,1) -> (4,3), success=False, hallucination=True
+
+  --- Example 4: rules win ---
+<no board data>
+  Oracle target move(s): (7,3) -> (6,3)
+
+  [qwen_rules_no_tool] chosen=(7,3) -> (6,3), success=True, hallucination=False
+  Tool calls (1):
+     1. submit_final_answer(payload={'moves': [[7, 3, 6, 3]]})
+
+  [qwen_no_tool] chosen=(5,4) -> (4,3), success=False, hallucination=True
+
+  --- Example 5: rules win ---
+<no board data>
+  Oracle target move(s): (6,1) -> (5,2), (2,5) -> (5,2), (6,2) -> (5,2)
+
+  [qwen_rules_no_tool] chosen=(6,2) -> (5,2), success=True, hallucination=False
+  Tool calls (1):
+     1. submit_final_answer(payload={'moves': [[6, 2, 5, 2]]})
+
+  [qwen_no_tool] chosen=(6,3) -> (7,4), success=False, hallucination=True
+
+======================================================================
+  CASE C: ALL qwen conditions FAILED  (665 cases, showing 5)
+  (Hard tasks where no Qwen variant succeeded)
+======================================================================
+
+  --- Example 1: hard failure ---
+<no board data>
+  Oracle target move(s): (4,3) -> (3,4)
+  Chosen=(4,3) -> (4,2), hallucination=False
+  Tool calls (9):
+     1. get_legal_moves(payload={'state': '.....k../......../......../....p.../...K..../.c....../N......./......c.|X', 'count': 11})
+     2. get_legal_moves(payload={'state': '.....k../......../......../....p.../...K..../.c....../N......./......c.|X', 'count': 11})
+     3. simulate_move(payload={'state': '.....k../......../......../....p.../...K..../.c....../N......./......c.|X', 'move': [4, 3, 3, 2]})
+     4. simulate_move(payload={'state': '.....k../......../......../....p.../...K..../.c....../N......./......c.|X', 'move': [4, 3, 3, 3]})
+     5. simulate_move(payload={'state': '.....k../......../......../....p.../...K..../.c....../N......./......c.|X', 'move': [4, 3, 3, 4]})
+     6. simulate_move(payload={'state': '.....k../......../......../....p.../...K..../.c....../N......./......c.|X', 'move': [4, 3, 4, 2]})
+     7. simulate_move(payload={'state': '.....k../......../......../....p.../...K..../.c....../N......./......c.|X', 'move': [4, 3, 4, 2]})
+     8. simulate_move(payload={'state': '.....k../......../......../....p.../...K..../.c....../N......./......c.|X', 'move': [4, 3, 4, 2]})
+     9. submit_final_answer(payload={'moves': [[4, 3, 4, 2]]})
+
+  --- Example 2: hard failure ---
+<no board data>
+  Oracle target move(s): (4,6) -> (5,5), (1,2) -> (0,3)
+  Chosen=(4,6) -> (3,7), hallucination=False
+  Tool calls (8):
+     1. get_legal_moves(payload={'state': '...n..../..C...../......../...k..../..P...K./.....n../.......p/........|X', 'count': 19})
+     2. get_legal_moves(payload={'state': '...n..../..C...../......../...k..../..P...K./.....n../.......p/........|X', 'count': 19})
+     3. simulate_move(payload={'state': '...n..../..C...../......../...k..../..P...K./.....n../.......p/........|X', 'move': [4, 6, 3, 5]})
+     4. simulate_move(payload={'state': '...n..../..C...../......../...k..../..P...K./.....n../.......p/........|X', 'move': [4, 6, 3, 6]})
+     5. simulate_move(payload={'state': '...n..../..C...../......../...k..../..P...K./.....n../.......p/........|X', 'move': [4, 6, 3, 5]})
+     6. simulate_move(payload={'state': '...n..../..C...../......../...k..../..P...K./.....n../.......p/........|X', 'move': [4, 6, 3, 7]})
+     7. simulate_move(payload={'state': '...n..../..C...../......../...k..../..P...K./.....n../.......p/........|X', 'move': [4, 6, 3, 7]})
+     8. submit_final_answer(payload={'moves': [[4, 6, 3, 7]]})
+
+  --- Example 3: hard failure ---
+<no board data>
+  Oracle target move(s): (2,4) -> (2,3)
+  Chosen=(2,4) -> (1,5), hallucination=False
+  Tool calls (9):
+     1. get_legal_moves(payload={'state': '......../.....p../...cK.../......../k......./......../.PN...../p.......|X', 'count': 12})
+     2. get_legal_moves(payload={'state': '......../.....p../...cK.../......../k......./......../.PN...../p.......|X', 'count': 12})
+     3. simulate_move(payload={'state': '......../.....p../...cK.../......../k......./......../.PN...../p.......|X', 'move': [2, 4, 1, 3]})
+     4. simulate_move(payload={'state': '......../.....p../...cK.../......../k......./......../.PN...../p.......|X', 'move': [2, 4, 1, 4]})
+     5. simulate_move(payload={'state': '......../.....p../...cK.../......../k......./......../.PN...../p.......|X', 'move': [2, 4, 1, 5]})
+     6. simulate_move(payload={'state': '......../.....p../...cK.../......../k......./......../.PN...../p.......|X', 'move': [2, 4, 1, 5]})
+     7. simulate_move(payload={'state': '......../.....p../...cK.../......../k......./......../.PN...../p.......|X', 'move': [2, 4, 1, 5]})
+     8. simulate_move(payload={'state': '......../.....p../...cK.../......../k......./......../.PN...../p.......|X', 'move': [2, 4, 1, 5]})
+     9. submit_final_answer(payload={'moves': [[2, 4, 1, 5]]})
+
+  --- Example 4: hard failure ---
+<no board data>
+  Oracle target move(s): (3,7) -> (4,7)
+  Chosen=(3,7) -> (3,6), hallucination=False
+  Tool calls (7):
+     1. get_legal_moves(payload={'state': '......../.n...n../......../NN.....K/.......n/.....k../......../........|X', 'count': 15})
+     2. get_legal_moves(payload={'state': '......../.n...n../......../NN.....K/.......n/.....k../......../........|X', 'count': 15})
+     3. simulate_move(payload={'state': '......../.n...n../......../NN.....K/.......n/.....k../......../........|X', 'move': [3, 7, 2, 6]})
+     4. simulate_move(payload={'state': '......../.n...n../......../NN.....K/.......n/.....k../......../........|X', 'move': [3, 7, 2, 7]})
+     5. simulate_move(payload={'state': '......../.n...n../......../NN.....K/.......n/.....k../......../........|X', 'move': [3, 7, 3, 6]})
+     6. simulate_move(payload={'state': '......../.n...n../......../NN.....K/.......n/.....k../......../........|X', 'move': [3, 7, 3, 6]})
+     7. submit_final_answer(payload={'moves': [[3, 7, 3, 6]]})
+
+  --- Example 5: hard failure ---
+<no board data>
+  Oracle target move(s): (5,5) -> (6,5), (1,2) -> (0,2)
+  Chosen=(5,5) -> (4,6), hallucination=False
+  Tool calls (9):
+     1. get_legal_moves(payload={'state': '..p...../P.C.k.../.......c/....P.../......../.....K../.....p../........|X', 'count': 17})
+     2. get_legal_moves(payload={'state': '..p...../P.C.k.../.......c/....P.../......../.....K../.....p../........|X', 'count': 17})
+     3. simulate_move(payload={'state': '..p...../P.C.k.../.......c/....P.../......../.....K../.....p../........|X', 'move': [5, 5, 4, 4]})
+     4. simulate_move(payload={'state': '..p...../P.C.k.../.......c/....P.../......../.....K../.....p../........|X', 'move': [5, 5, 4, 5]})
+     5. simulate_move(payload={'state': '..p...../P.C.k.../.......c/....P.../......../.....K../.....p../........|X', 'move': [5, 5, 4, 4]})
+     6. simulate_move(payload={'state': '..p...../P.C.k.../.......c/....P.../......../.....K../.....p../........|X', 'move': [5, 5, 4, 5]})
+     7. simulate_move(payload={'state': '..p...../P.C.k.../.......c/....P.../......../.....K../.....p../........|X', 'move': [5, 5, 4, 6]})
+     8. simulate_move(payload={'state': '..p...../P.C.k.../.......c/....P.../......../.....K../.....p../........|X', 'move': [5, 5, 4, 6]})
+     9. submit_final_answer(payload={'moves': [[5, 5, 4, 6]]})
+
+[Done]
+[Thu May  7 10:53:52 +04 2026] Trace analysis complete

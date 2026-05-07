@@ -1,0 +1,11 @@
+{
+  "qwen_legal_only": {
+    "task_success_rate": 0.14,
+    "hallucination_rate": 0.0,
+    "avg_tool_calls_per_task": 2.0,
+    "tool_calls_per_correct_solution": 2.0,
+    "strategy_distribution": {
+      "random": 50
+    }
+  }
+}
