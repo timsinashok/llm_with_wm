@@ -113,22 +113,27 @@ def generate_tasks(num_tasks, seed, task_mode="planning_3ply",
 
 
 # ---------------------------------------------------------------------------
-# Minimax helpers for scripted agents
+# Agent search helpers — WM-routed so every node appears in the trace
 # ---------------------------------------------------------------------------
 
-def _minimax(state, depth, maximizing):
+def _minimax_wm(state, depth, maximizing, wm):
     if is_terminal(state) or depth == 0:
         return _heuristic_score(state)
-    moves = legal_moves(state)
+    moves = wm.get_legal_moves(state)
     if not moves:
         return _heuristic_score(state)
-    scores = [_minimax(apply_move(state, m), depth - 1, not maximizing) for m in moves]
+    scores = [_minimax_wm(wm.simulate_move(state, m), depth - 1, not maximizing, wm) for m in moves]
     return max(scores) if maximizing else min(scores)
 
 
-def _eval_minimax(state, depth, maximizing):
-    """Like _minimax but always uses heuristic evaluation at leaves."""
-    return _minimax(state, depth, maximizing)
+def _eval_minimax_wm(state, depth, maximizing, wm):
+    if is_terminal(state) or depth == 0:
+        return _heuristic_score(state)
+    moves = wm.get_legal_moves(state)
+    if not moves:
+        return _heuristic_score(state)
+    scores = [_eval_minimax_wm(wm.simulate_move(state, m), depth - 1, not maximizing, wm) for m in moves]
+    return max(scores) if maximizing else min(scores)
 
 
 # ---------------------------------------------------------------------------
@@ -274,7 +279,8 @@ def _resolve_conditions(condition):
         return ["no_tool", "legal_only", "one_step_sim", "n_step_sim", "with_evaluator"]
     if condition == "all_with_qwen":
         return [
-            "no_tool", "legal_only", "one_step_sim", "n_step_sim", "with_evaluator",
+            "no_tool", "legal_only", "random_sim_k",
+            "one_step_sim", "n_step_sim", "with_evaluator",
             "qwen_no_tool", "qwen_legal_only", "qwen_react",
         ]
     return [condition]
@@ -307,10 +313,15 @@ def _choose_move(cond, state, wm, rng, depth, qwen_selector, qwen_no_tool,
         return rng.choice(moves)
 
     if cond == "n_step_sim":
-        return max(moves, key=lambda m: _minimax(wm.simulate_move(state, m), depth - 1, False))
+        return max(moves, key=lambda m: _minimax_wm(wm.simulate_move(state, m), depth - 1, False, wm))
 
     if cond == "with_evaluator":
-        return max(moves, key=lambda m: _eval_minimax(wm.simulate_move(state, m), depth - 1, False))
+        return max(moves, key=lambda m: _eval_minimax_wm(wm.simulate_move(state, m), depth - 1, False, wm))
+
+    if cond == "random_sim_k":
+        k = min(qwen_max_steps, len(moves))
+        sampled = rng.sample(moves, k)
+        return max(sampled, key=lambda m: wm.evaluate_position(wm.simulate_move(state, m)))
 
     if cond == "qwen_legal_only":
         rows = [state.cells[r*4:(r+1)*4] for r in range(4)]

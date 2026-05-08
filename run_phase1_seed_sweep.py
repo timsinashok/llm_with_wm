@@ -54,7 +54,8 @@ def main():
     p.add_argument(
         "--condition",
         choices=[
-            "no_tool", "legal_only", "one_step_sim", "n_step_sim", "with_evaluator",
+            "no_tool", "legal_only", "random_sim_k",
+            "one_step_sim", "n_step_sim", "with_evaluator",
             "qwen_no_tool", "qwen_legal_only", "qwen_react",
             "all", "all_with_qwen",
         ],

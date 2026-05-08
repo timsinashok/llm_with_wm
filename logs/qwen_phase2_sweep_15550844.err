@@ -1,0 +1,28 @@
+no change     /share/apps/NYUAD5/miniconda/3-4.11.0/condabin/conda
+no change     /share/apps/NYUAD5/miniconda/3-4.11.0/bin/conda
+no change     /share/apps/NYUAD5/miniconda/3-4.11.0/bin/conda-env
+no change     /share/apps/NYUAD5/miniconda/3-4.11.0/bin/activate
+no change     /share/apps/NYUAD5/miniconda/3-4.11.0/bin/deactivate
+no change     /share/apps/NYUAD5/miniconda/3-4.11.0/etc/profile.d/conda.sh
+no change     /share/apps/NYUAD5/miniconda/3-4.11.0/etc/fish/conf.d/conda.fish
+no change     /share/apps/NYUAD5/miniconda/3-4.11.0/shell/condabin/Conda.psm1
+no change     /share/apps/NYUAD5/miniconda/3-4.11.0/shell/condabin/conda-hook.ps1
+no change     /share/apps/NYUAD5/miniconda/3-4.11.0/lib/python3.9/site-packages/xontrib/conda.xsh
+no change     /share/apps/NYUAD5/miniconda/3-4.11.0/etc/profile.d/conda.csh
+no change     /home/ap7897/.bashrc
+No action taken.
+Loading module 'miniconda/3-4.11.0'
+Traceback (most recent call last):
+  File "/scratch/ap7897/dir_std/run_phase2_seed_sweep.py", line 165, in <module>
+    main()
+  File "/scratch/ap7897/dir_std/run_phase2_seed_sweep.py", line 52, in main
+    r = run_phase2_experiment(
+  File "/scratch/ap7897/dir_std/phase2/fairy_experiment_v2.py", line 546, in run_phase2_experiment
+    chosen = _run_qwen_1step(
+  File "/scratch/ap7897/dir_std/phase2/fairy_experiment_v2.py", line 166, in _run_qwen_1step
+    action, params = policy.next_action(state, history)
+  File "/scratch/ap7897/dir_std/phase1_baseline/qwen_client.py", line 322, in next_action
+    tokenizer, model = _get_or_load_model(self.model_name)
+  File "/scratch/ap7897/dir_std/phase1_baseline/qwen_client.py", line 21, in _get_or_load_model
+    from transformers import AutoTokenizer, AutoModelForCausalLM
+ModuleNotFoundError: No module named 'transformers'

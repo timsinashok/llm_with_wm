@@ -37,7 +37,7 @@ class Task(object):
 
 
 # ---------------------------------------------------------------------------
-# Oracle helpers for planning_3ply labeling
+# Oracle helpers — pure Python, used only for task labeling (no WM tracing)
 # ---------------------------------------------------------------------------
 
 def _minimax(state, depth, maximizing):
@@ -55,7 +55,14 @@ def _minimax(state, depth, maximizing):
     return max(scores) if maximizing else min(scores)
 
 
-def _eval_minimax(state, depth, maximizing):
+# ---------------------------------------------------------------------------
+# Agent search helpers — route ALL calls through the WM so every recursive
+# node is counted in the tool-call trace (this is what gives n_step_sim its
+# observed ~247 calls per task at depth=2).
+# ---------------------------------------------------------------------------
+
+def _minimax_wm(state, depth, maximizing, wm):
+    """Minimax that routes through the WM API — all calls appear in the trace."""
     w = winner(state)
     if w == "X":
         return 10000.0
@@ -63,10 +70,32 @@ def _eval_minimax(state, depth, maximizing):
         return -10000.0
     if depth == 0:
         return evaluate_position(state)
-    moves = legal_moves(state)
-    if not moves:  # stalemate guard
+    moves = wm.get_legal_moves(state)
+    if not moves:
         return 0.0
-    scores = [_eval_minimax(apply_move(state, m), depth - 1, not maximizing) for m in moves]
+    scores = [
+        _minimax_wm(wm.simulate_move(state, m), depth - 1, not maximizing, wm)
+        for m in moves
+    ]
+    return max(scores) if maximizing else min(scores)
+
+
+def _eval_minimax_wm(state, depth, maximizing, wm):
+    """Minimax + heuristic eval, fully WM-routed (used by with_evaluator)."""
+    w = winner(state)
+    if w == "X":
+        return 10000.0
+    if w == "O":
+        return -10000.0
+    if depth == 0:
+        return wm.evaluate_position(state)
+    moves = wm.get_legal_moves(state)
+    if not moves:
+        return 0.0
+    scores = [
+        _eval_minimax_wm(wm.simulate_move(state, m), depth - 1, not maximizing, wm)
+        for m in moves
+    ]
     return max(scores) if maximizing else min(scores)
 
 
@@ -247,10 +276,21 @@ def _choose_move(cond, state, wm, rng, depth, qwen_selector, qwen_no_tool,
         return rng.choice(moves)
 
     if cond == "n_step_sim":
-        return max(moves, key=lambda m: _minimax(wm.simulate_move(state, m), depth - 1, False))
+        # Routes ALL recursive calls through WM so the full search tree is
+        # counted in the trace (~branching_factor^depth calls at depth=2).
+        return max(moves, key=lambda m: _minimax_wm(wm.simulate_move(state, m), depth - 1, False, wm))
 
     if cond == "with_evaluator":
-        return max(moves, key=lambda m: _eval_minimax(wm.simulate_move(state, m), depth - 1, False))
+        return max(moves, key=lambda m: _eval_minimax_wm(wm.simulate_move(state, m), depth - 1, False, wm))
+
+    if cond == "random_sim_k":
+        # Budget-matched random baseline: randomly pick the same number of moves
+        # to probe as qwen_react's max_steps budget, simulate each once, pick
+        # the best by heuristic evaluation.  Isolates "smart selection" (Qwen)
+        # vs "random selection" at identical call cost.
+        k = min(qwen_max_steps, len(moves))
+        sampled = rng.sample(moves, k)
+        return max(sampled, key=lambda m: wm.evaluate_position(wm.simulate_move(state, m)))
 
     if cond == "qwen_legal_only":
         indexed = [{"index": i, "move": list(mv)} for i, mv in enumerate(moves)]
@@ -336,12 +376,13 @@ def _resolve_conditions(condition):
     if condition == "all_with_qwen":
         return [
             "no_tool",
-            "qwen_no_tool",
-            "qwen_rules_no_tool",
             "legal_only",
+            "random_sim_k",       # budget-matched random search (same K as qwen_react)
             "one_step_sim",
             "n_step_sim",
             "with_evaluator",
+            "qwen_no_tool",
+            "qwen_rules_no_tool",
             "qwen_legal_only",
             "qwen_react",
             "qwen_react_deep_eval",
